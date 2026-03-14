@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open invite in Popcorn</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7efe6;
+        --panel: rgba(255, 252, 246, 0.92);
+        --text: #1e1812;
+        --muted: #6c6256;
+        --accent: #d4542a;
+        --accent-dark: #a93e1c;
+        --border: rgba(30, 24, 18, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at top, rgba(212, 84, 42, 0.2), transparent 30rem),
+          linear-gradient(180deg, #fffaf3 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(100%, 34rem);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 32px 24px;
+        box-shadow: 0 24px 60px rgba(30, 24, 18, 0.12);
+        backdrop-filter: blur(8px);
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.75rem;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 6vw, 3rem);
+        line-height: 0.95;
+      }
+
+      p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        margin-top: 8px;
+      }
+
+      .button:hover {
+        background: var(--accent-dark);
+      }
+
+      .secondary {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .secondary:hover {
+        background: rgba(30, 24, 18, 0.04);
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .small {
+        margin-top: 18px;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Popcorn Invite</p>
+      <h1 id="title">Opening Popcorn…</h1>
+      <p id="description">
+        If the app is installed, this invite should open there automatically.
+      </p>
+
+      <div class="stack">
+        <a id="open-app" class="button" href="popcorn://invite">Open in Popcorn</a>
+        <a id="retry-link" class="button secondary" href="">Reload invite page</a>
+      </div>
+
+      <p class="small">
+        If nothing happens, install Popcorn and open this link again.
+      </p>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const inviteToken = params.get('invite_token');
+      const title = document.getElementById('title');
+      const description = document.getElementById('description');
+      const openApp = document.getElementById('open-app');
+      const retryLink = document.getElementById('retry-link');
+
+      if (!inviteToken) {
+        title.textContent = 'Invite link missing';
+        description.textContent = 'This invite URL is missing its token. Ask your friend to send it again.';
+        openApp.setAttribute('href', 'popcorn://invite');
+      } else {
+        const appUrl = `popcorn://invite?invite_token=${encodeURIComponent(inviteToken)}`;
+        openApp.setAttribute('href', appUrl);
+        retryLink.setAttribute('href', window.location.href);
+
+        window.setTimeout(() => {
+          window.location.assign(appUrl);
+        }, 200);
+      }
+    </script>
+  </body>
+  </html>
