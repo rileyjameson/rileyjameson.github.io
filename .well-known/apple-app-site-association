@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "LVL9VVRGMK.com.popcornapp.Popcorn",
+        "paths": [
+          "/invite",
+          "/invite/",
+          "/invite/*"
+        ]
+      }
+    ]
+  }
+}
